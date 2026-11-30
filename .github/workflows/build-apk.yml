@@ -19,15 +19,25 @@ jobs:
           channel: stable
           flutter-version: '3.44.0'
 
+      - name: Restore signing keystore
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/monodash-release.keystore
+          cat > android/key.properties <<EOF
+          storeFile=monodash-release.keystore
+          storePassword=${{ secrets.KEYSTORE_PASSWORD }}
+          keyAlias=${{ secrets.KEY_ALIAS }}
+          keyPassword=${{ secrets.KEY_PASSWORD }}
+          EOF
+
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Build debug APK
-        run: flutter build apk --debug
+      - name: Build release APK
+        run: flutter build apk --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: mono-dash-debug
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          name: mono-dash-release
+          path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
