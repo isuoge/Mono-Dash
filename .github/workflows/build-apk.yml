@@ -21,7 +21,7 @@ jobs:
 
       - name: Restore signing keystore
         run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/monodash-release.keystore
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/monodash-release.keystore
           cat > android/key.properties <<EOF
           storeFile=monodash-release.keystore
           storePassword=${{ secrets.KEYSTORE_PASSWORD }}
