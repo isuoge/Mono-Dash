@@ -24,7 +24,7 @@ class RevenueCatConfig {
   static const entitlementId = 'Mono Dash Unlimited';
   static const offeringId = 'default';
   static const freeServerLimit = 1;
-  static const bypassServerLimitCheck = false;
+  static const bypassServerLimitCheck = true;
   static const testFlightApiBaseUrl = 'https://testflight.dhcp.services';
 
   static String? get apiKey {
@@ -155,7 +155,7 @@ class PurchaseController extends AsyncNotifier<PurchaseState> {
 
   Future<PurchaseState> _loadLocalState() async {
     final storage = ref.read(storageServiceProvider);
-    final localUnlocked = await _readLocallyUnlocked(storage);
+    final localUnlocked = true; // patched: treat as unlocked locally
     final lastVerifiedAt = await _readLastVerifiedAt(storage);
     return PurchaseState(
       isConfigured: _configured,
